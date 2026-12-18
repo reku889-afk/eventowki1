@@ -1,0 +1,17 @@
+name: Eventowki
+version: 1.0.0
+main: pl.eventowki.EventowkiPlugin
+api-version: "1.21"
+description: Konfigurowalne eventówki (Trident Rozbrojenia, Zegarek, Kieł, Kolce, Piłka, Rozdymka, Śnieżka, Hak, Usuwacz)
+author: Eventowki
+
+commands:
+  eventowki:
+    description: Zarządzanie eventówkami
+    usage: /eventowki <give|list|reload>
+    aliases: [ev, eventowka]
+
+permissions:
+  eventowki.admin:
+    description: Dostęp do komendy /eventowki
+    default: op

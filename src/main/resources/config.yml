@@ -1,0 +1,269 @@
+# ==================================================================================
+#  EVENTÓWKI - konfiguracja
+#
+#  * Kolory: &a &b &c ... oraz HEX w formacie &#RRGGBB
+#  * Przeładowanie: /eventowki reload
+#  * Zmiany w nazwie/lore/materiale/model data dotyczą przedmiotów wydanych PO
+#    przeładowaniu (/eventowki give). Stare przedmioty nadal działają, ale
+#    zostają ze starym wyglądem. Działanie (cooldowny, szanse, czasy) zmienia się od razu.
+#  * W lore możesz użyć:  {footer}  -> wstawia listę "footer" z dołu sekcji
+#    oraz dowolny klucz z sekcji przedmiotu jako %klucz% (np. %percent%, %duration%, %chance%).
+#
+#  Wspólne ustawienia każdego przedmiotu:
+#    enabled            - włączony / wyłączony
+#    material           - dowolny materiał Minecrafta (zmieniasz przedmiot)
+#    custom-model-data  - model data pod resource pack (0 = brak)
+#    name / lore        - wygląd
+#    enchantments       - np. unbreaking: 1
+#    glow               - sam efekt połysku bez widocznego enchantu
+#    unbreakable        - nie do zniszczenia
+#    hide-flags         - np. [HIDE_ATTRIBUTES, HIDE_ENCHANTS]
+#    attack-damage / attack-speed - WIDOCZNE wartości w opisie (ustaw oba naraz)
+#    chance             - szansa wylosowania (tylko do wyświetlania w lore!)
+#    cooldown           - cooldown w sekundach (0 = brak)
+#    consume            - czy zużywać 1 sztukę przy użyciu
+#    sound              - dźwięk: "klucz,głośność,wysokość" (puste = brak)
+# ==================================================================================
+
+messages:
+  prefix: "&8[&6Eventówki&8] "
+  no-permission: "&cNie masz uprawnień."
+  usage: "&7Użycie: &e/eventowki <give|list|reload>"
+  usage-give: "&7Użycie: &e/eventowki give <gracz> <id> [ilość]"
+  reloaded: "&aPrzeładowano konfigurację."
+  player-not-found: "&cNie znaleziono gracza &e%player%&c."
+  unknown-item: "&cNieznany przedmiot &e%id%&c. Lista: &7/eventowki list"
+  given: "&aDano &e%amount%x &f%item% &agraczowi &e%player%&a."
+  received: "&aOtrzymałeś &e%amount%x &f%item%&a."
+  cooldown: "&cPoczekaj jeszcze &e%time%s&c."
+  clock-used: "&aZresetowano cooldown na wszystkie eventówki!"
+  spikes-used: "&dPrzeciwnicy zadają ci mniej obrażeń przez &e%time%s&d!"
+  hearts-used: "&dOtrzymałeś dodatkowe &e%hearts% &dserc!"
+  pull-hit-shooter: "&aPrzyciągnąłeś gracza &e%player%&a!"
+  pull-hit-target: "&cGracz &e%player% &cprzyciągnął cię!"
+  swap-shooter: "&aZamieniłeś się miejscami z &e%player%&a!"
+  swap-target: "&cGracz &e%player% &czamienił się z tobą miejscami!"
+  disarmed-attacker: "&aRozbroiłeś gracza &e%player%&a! Uderz go ponownie, aby oddać mu zbroję."
+  disarmed-victim: "&cZostałeś rozbrojony! Nie możesz założyć zbroi."
+  restored-attacker: "&aOddałeś graczowi &e%player% &azbroję."
+  restored-victim: "&aOdzyskałeś zbroję."
+  cannot-equip: "&cJesteś rozbrojony i nie możesz założyć zbroi!"
+  cobweb-none: "&cW pobliżu nie ma pajęczyn."
+  cobweb-removed: "&aUsunięto pajęczyny: &e%count%&a."
+
+# Dolna część opisu każdego przedmiotu (wstawiana tam, gdzie jest {footer})
+footer:
+  - ""
+  - "&8× &fSzansa na wylosowanie: &e%chance%%"
+  - "&8× &fKlucz zakupisz pod komendą: &e/portfel"
+
+items:
+
+  # ---------------------------------------------------------------- TRIDENT ROZBROJENIA
+  trident_rozbrojenia:
+    enabled: true
+    material: TRIDENT
+    custom-model-data: 0
+    name: "&bTRIDENT &9ROZBROJENIA"
+    lore:
+      - "&7LEGENDARNY PRZEDMIOT"
+      - ""
+      - "&8● &fPO &cUDERZENIU &fGRACZA &bSCIĄGAMY &fMU"
+      - "&8● &eCAŁĄ ZBROJĘ &fI NIE MOŻE JEJ &cZAŁOŻYĆ"
+      - "&8● &fPÓKI NIE &cUDERZYMY &fGO DRUGI &aRAZ"
+      - "{footer}"
+    enchantments:
+      unbreaking: 1
+    glow: false
+    unbreakable: false
+    hide-flags: []
+    attack-damage: 9
+    attack-speed: 1.1
+    chance: 0.5
+    cooldown: 10
+    consume: false
+    sound: "item.armor.equip_chain,1.0,0.8"
+    # Czy można nim rzucać (false = rzucanie zablokowane)
+    allow-throw: false
+    # true = zbroję odda tylko ten, kto rozbroił; false = każdy kto uderzy tym tridentem
+    same-wielder-only: false
+    # Oddaj zbroję, gdy rozbrojony gracz wyjdzie z serwera
+    restore-on-quit: true
+
+  # ---------------------------------------------------------------- ZEGAREK
+  zegarek:
+    enabled: true
+    material: CLOCK
+    custom-model-data: 0
+    name: "&6ZEGAREK"
+    lore:
+      - "&8● &fPO &6KLIKNIĘCIU &fPRAWYM &eRESETUJE"
+      - "&8● &6COOLDOWN &fNA WSZYSTKIE &eEVENTÓWKI"
+      - "{footer}"
+    enchantments: {}
+    glow: false
+    chance: 0.5
+    cooldown: 0
+    consume: true
+    sound: "entity.player.levelup,1.0,1.5"
+
+  # ---------------------------------------------------------------- KIEŁ RYBKI Z GŁĘBIN
+  kiel_rybki:
+    enabled: true
+    material: IRON_SWORD
+    custom-model-data: 0
+    name: "&bKIEŁ &aRYBKI &eZ &6GŁĘBIN"
+    lore:
+      - "&8● &fPO &6UDERZENIU &fPRZECIWNIKA POJAWIA SIĘ WIELKI &dWYBUCH"
+      - "&8● &fKTÓRY &6ZABIERA &fDLA &dPRZECIWNIKA &c%percent%% &fHP"
+      - "{footer}"
+    enchantments:
+      unbreaking: 1
+    unbreakable: false
+    hide-flags: []
+    attack-damage: 9
+    attack-speed: 0.9
+    chance: 10.0
+    cooldown: 10
+    consume: false
+    # Ile % HP zabiera wybuch
+    percent: 33
+    # MAX_HEALTH = % maksymalnego HP, CURRENT_HEALTH = % aktualnego HP
+    health-basis: MAX_HEALTH
+    # true = ignoruje zbroję (czyste obrażenia), false = zwykłe obrażenia
+    true-damage: true
+    # false = działa też na moby
+    only-players: false
+    particle: EXPLOSION_EMITTER
+    sound: "entity.generic.explode,1.0,1.0"
+
+  # ---------------------------------------------------------------- KOLCE SKALMAROWEGO CIERNIA
+  kolce_cienia:
+    enabled: true
+    material: GLOW_INK_SAC
+    custom-model-data: 0
+    name: "&5KOLCE SKALMAROWEGO CIERNIA"
+    lore:
+      - "&8● &fPO &aKLIKNIĘCIU &fPRAWYM &cPRZECIWNICY &fPRZEZ &e%duration%s"
+      - "&8● &fZADAJĄ CI O &c%percent%% &fMNIEJ &c&nOBRAŻEŃ!"
+      - "{footer}"
+    chance: 10.0
+    cooldown: 0
+    consume: true
+    # Na ile sekund (w obrazku ucięty tekst - ustaw jak chcesz)
+    duration: 10
+    # O ile % mniej obrażeń
+    percent: 75
+    particle: SQUID_INK
+    sound: "entity.squid.squirt,1.0,0.8"
+
+  # ---------------------------------------------------------------- BĄBELKOWA PIŁKA PRZYCIĄGAJĄCA
+  babelkowa_pilka:
+    enabled: true
+    material: HEART_OF_THE_SEA
+    custom-model-data: 0
+    name: "&bBĄBELKOWA PIŁKA PRZYCIĄGAJĄCA"
+    lore:
+      - "&8● &fPO &aKLIKNIĘCIU &fPRAWYM WYSTRZELAMY &bSTRZAŁĘ"
+      - "&8● &7KTÓRA GDY DOTKNIE &6GRACZA &fMA &c%pull-chance%% &fSZANS"
+      - "&8● &fŻE &ePRZYCIĄGNIE &fGO DO &aNAS!"
+      - "{footer}"
+    chance: 10.0
+    cooldown: 0
+    consume: true
+    # Szansa na przyciągnięcie w % (100 = zawsze)
+    pull-chance: 100
+    # VELOCITY = płynne przyciągnięcie, TELEPORT = natychmiastowy teleport przed nas
+    pull-mode: VELOCITY
+    # Siła przyciągania (dla VELOCITY)
+    pull-strength: 1.8
+    pull-y-boost: 0.25
+    arrow-speed: 3.0
+    arrow-gravity: true
+    # Obrażenia strzały (0 = brak obrażeń)
+    arrow-damage: 0
+    sound: "entity.arrow.shoot,1.0,1.2"
+    hit-sound: "entity.ender_dragon.flap,1.0,1.5"
+
+  # ---------------------------------------------------------------- ROZDYMKA
+  rozdymka:
+    enabled: true
+    material: PUFFERFISH
+    custom-model-data: 0
+    name: "&dROZDYMKA"
+    lore:
+      - "&8● &fPO &eKLIKNIĘCIU &fPRAWYM &aOTRZYMASZ"
+      - "&8● &fDODATKOWE &d%hearts% SERC &d❤"
+      - "{footer}"
+    chance: 10.0
+    cooldown: 0
+    consume: true
+    # Ile dodatkowych serc
+    hearts: 20
+    # ABSORPTION = złote serca (znikają po stracie) | MAX_HEALTH = prawdziwe dodatkowe max HP
+    mode: ABSORPTION
+    # Na ile sekund (0 = bez limitu - dla ABSORPTION do zużycia, dla MAX_HEALTH do śmierci/wyjścia)
+    duration: 60
+    # Tylko MAX_HEALTH: czy od razu uleczyć o dodane serca
+    heal: true
+    sound: "entity.puffer_fish.blow_up,1.0,1.0"
+
+  # ---------------------------------------------------------------- BĄBELKOWA ŚNIEŻKA
+  babelkowa_sniezka:
+    enabled: true
+    material: SNOWBALL
+    custom-model-data: 0
+    name: "&bBĄBELKOWA ŚNIEŻKA"
+    lore:
+      - "&8● &fGDY &bŚNIEŻKA &fDOTKNIE INNEGO &6GRACZA"
+      - "&8● &fZAMIENISZ SIĘ Z NIM &3MIEJSCAMI"
+      - "{footer}"
+    chance: 10.0
+    cooldown: 0
+    sound: "entity.enderman.teleport,1.0,1.0"
+
+  # ---------------------------------------------------------------- HAK PIRATA Z BIKINI DOLNEGO
+  hak_pirata:
+    enabled: true
+    material: FISHING_ROD
+    custom-model-data: 0
+    name: "&cHAK PIRATA Z BIKINI DOLNEGO"
+    lore:
+      - "&8● &fPO UŻYCIU &6WĘDKI &fZOSTANIESZ"
+      - "&8● &aPRZYCIĄGNIĘTY &fDO &bHACZYKA"
+      - "{footer}"
+    glow: true
+    chance: 10.0
+    cooldown: 5
+    # Kiedy przyciągać: IN_GROUND (haczyk wbił się w blok), REEL_IN (zwinięcie żyłki),
+    # CAUGHT_ENTITY (haczyk trafił byta). Możesz wpisać kilka.
+    triggers:
+      - IN_GROUND
+    # Siła przyciągania
+    strength: 1.6
+    y-boost: 0.3
+    # Usuń haczyk po przyciągnięciu
+    remove-hook: true
+    sound: "entity.fishing_bobber.retrieve,1.0,1.0"
+
+  # ---------------------------------------------------------------- USUWACZ PAJĘCZYN
+  usuwacz_pajeczyn:
+    enabled: true
+    material: BLAZE_ROD
+    custom-model-data: 0
+    name: "&bUSUWACZ &ePAJĘCZYN"
+    lore:
+      - "{footer}"
+    glow: true
+    chance: 10.0
+    cooldown: 0
+    consume: true
+    # Promień usuwania (kratki, max 25)
+    radius: 5
+    spherical: true
+    # Jakie bloki usuwać
+    materials:
+      - COBWEB
+    # Sprawdzaj ochronę regionów (wywołuje BlockBreakEvent)
+    respect-protection: true
+    sound: "block.wool.break,1.0,1.0"
